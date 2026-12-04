@@ -1,0 +1,31 @@
+# Amendments to the IGRS UP valuation lists that IGRS publishes as short orders, not tables.
+#
+# Each entry is a hand-written English summary of one amendment PDF in data/raw/igrs. The
+# pipeline does not read these PDFs with a model; it attaches the summary to the office's
+# list and marks the named localities. Keep summaries factual and point to the PDF.
+#
+# district_notes apply to every office's list.
+
+district_notes:
+  - effective_from: 2021-08-01
+    order: Collector, Varanasi, order of 31 Jul 2021 (first page of RateList_352_01-08-2021.pdf)
+    summary: >-
+      Because of COVID-19 the lists in force from 1 Aug 2019 stayed in force for 2020. From
+      1 Aug 2021 the amendments proposed by the Sadar I, II, III and IV sub-registrars are
+      added to their lists. IGRS publishes the amendment only for Sadar IV; any Sadar I-III
+      amendments are not in this data.
+
+amendments:
+  RateList_352_01-08-2021.pdf:
+    office_code: "352"
+    effective_from: 2021-08-01
+    order: Collector, Varanasi, letter of 31 Jul 2021 (second page)
+    summary: >-
+      Sadar IV list amended from 1 Aug 2021. (1) Ganeshpur, Chhatripur, Tarna and
+      Parmanandpur, which the 2019 list splits into a part inside the municipal ward and a
+      part outside it: the whole of each village is to be valued at the inside-ward rates on
+      pages 13, 22 and 35 of the 2019 list (residential, form-4 and commercial), so the
+      lower outside-ward rate no longer applies. (2) Land beside a brick, stone or
+      interlocking track wider than 15 ft: the form-4 (प्रारूप-4) rate is raised by 15%.
+      The figures here are as printed in 2019; neither change is applied to them.
+    localities_hi: [गणेशपुर, छतरीपुर, छतारीपुर, तरना, परमानन्दपुर]  # both spellings occur
