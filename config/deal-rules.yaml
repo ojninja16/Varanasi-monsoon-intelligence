@@ -1,0 +1,32 @@
+# Rules used by the "Check a deal" calculation. Edit here when UP changes its rates.
+#
+# Stamp duty in Uttar Pradesh is charged on the higher of the price in the deed and the value at
+# the circle rate (the district's valuation list). Rates below were checked on 2026-12-02
+# against several published summaries; the official source is the sub-registrar or
+# igrsup.gov.in. The ceiling of the women's concession is reported inconsistently, so the app
+# tells the buyer to confirm it.
+
+as_of: 2026-12-02
+sources:
+  - https://www.taxaj.com/learn/stamp-duty-registration-charges-state-wise/
+  - https://homefirstindia.com/blog/article/stamp-duty-and-registration-charges-uttar-pradesh
+  - https://www.nobroker.in/blog/stamp-duty-and-registration-charges-in-uttar-pradesh/
+
+stamp_duty_pct:
+  man: 7.0
+  woman: 6.0 # 1% concession, up to the ceiling below
+  joint: 6.5 # man and woman together
+
+# Value up to which the women's 1% concession applies. Reported as raised from Rs 10 lakh to
+# Rs 1 crore by the state cabinet in July 2025; confirm before relying on it.
+woman_concession_ceiling_inr: 10000000
+woman_concession_note: >-
+  The 1% concession for women applies only up to a ceiling of property value. It was reported
+  as raised from Rs 10 lakh to Rs 1 crore in July 2025; confirm the current ceiling at the
+  sub-registrar office.
+
+registration_fee_pct: 1.0
+
+# An asking price this far above the circle value is still normal in Varanasi, where the 2019
+# lists lag the market; above it the app notes the gap without calling it a problem.
+high_premium_pct: 150
