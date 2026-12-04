@@ -1,0 +1,8 @@
+version: v1
+meaningful_depth_m: 0.10
+high_rp50_depth_m: 1.0
+required_return_periods: [10, 20, 50, 75, 100, 200, 500]
+notes:
+  - JRC depth controls the V1 rating.
+  - Contextual facts do not numerically alter the V1 rating.
+  - Missing critical hazard evidence produces UNDETERMINED.
