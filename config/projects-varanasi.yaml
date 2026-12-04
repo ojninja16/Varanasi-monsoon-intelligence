@@ -1,0 +1,188 @@
+# Infrastructure and planned-development register for the Varanasi pilot.
+# Every entry carries its source, the date the status was last confirmed, and how
+# precisely it is located. Nothing here is a survey; verify before relying on it.
+compiled_on: "2026-11-12"
+method: >-
+  Compiled by reading public announcements and agency pages and extracting name, status,
+  size and location. Locations come from OpenStreetMap, from coordinates published by the
+  agency, or are marked indicative. Statuses are as of the date shown and will go stale.
+projects:
+  - id: ring-road
+    name: Varanasi Ring Road
+    category: road
+    status: partly_open
+    status_note: >-
+      Phase 1 (Harhua to Shivpur side, about 16.5 km) has been open since November 2018.
+      Phase 2 (Sandaha to Rewasa, about 20 km, including the Ganga bridge) was reported
+      partially open in October 2026: one carriageway open to cars and two-wheelers,
+      heavy vehicles barred.
+    status_as_of: "2026-10-22"
+    summary: Orbital highway around the city; the main driver of fringe development.
+    agency: NHAI
+    geometry: {type: osm_road, name: Varanasi Ring Road}
+    precision: mapped
+    precision_note: >-
+      Alignment as mapped in OpenStreetMap (September 2026 snapshot). Sections still under
+      construction may be missing from the map.
+    source_title: Aurum PropTech, Varanasi Ring Road 2026 status update
+    source_url: https://www.aurumproptech.in/pulse/blog/varanasi-ring-road-2026-route-map-status-update
+  - id: ganga-elevated-corridor
+    name: Ganga Elevated Corridor
+    category: road
+    status: approved
+    status_note: >-
+      Approved by the Cabinet Committee on Economic Affairs in July 2026. Six-lane elevated
+      corridor of 46.039 km linking NH-19 with the Ring Road, on the Hybrid Annuity Model.
+      No construction timeline was stated.
+    status_as_of: "2026-07-15"
+    summary: Elevated road along the Ganga with a 910 m cable-stayed bridge and a spur at Lanka.
+    agency: NHAI / MoRTH
+    cost_crore: 14447.64
+    geometry: {type: osm_water, name: Ganga}
+    precision: indicative
+    precision_note: >-
+      No alignment was published in the sources reviewed. Distance is measured to the Ganga
+      centreline as a stand-in, because the corridor is described as running along the river.
+    source_title: Business Today, Cabinet clears Ganga Elevated Corridor
+    source_url: https://www.businesstoday.in/india/story/big-infrastructure-push-for-varanasi-cabinet-clears-ganga-elevated-corridor-travel-time-to-drop-from-60-to-20-minutes-543123-2026-07-15
+  - id: varuna-elevated-corridor
+    name: Varuna Elevated Corridor
+    category: road
+    status: approved
+    status_note: >-
+      Approved by the Union Cabinet in July 2026. 43.218 km corridor linking NH-31 with the
+      Ring Road along the Varuna. No construction timeline was stated.
+    status_as_of: "2026-09-16"
+    summary: Elevated road along the Varuna, relieving Varanasi Junction, Phulwaria and Chaukaghat.
+    agency: NHAI
+    cost_crore: 10998
+    geometry: {type: osm_water, name: Varuna}
+    precision: indicative
+    precision_note: >-
+      No alignment was published in the sources reviewed. Distance is measured to the Varuna
+      centreline as a stand-in, because the corridor is described as running along the river.
+    source_title: Swarajya, Varuna Elevated Corridor to link NH-31 with Varanasi Ring Road
+    source_url: https://swarajyamag.com/infrastructure/rs-10998-crore-varuna-elevated-corridor-to-link-nh-31-with-varanasi-ring-road-cut-airport-and-kashi-station-travel-time
+  - id: kashi-ropeway
+    name: Kashi Ropeway (Cantt to Godowlia)
+    category: transit
+    status: under_construction
+    status_note: >-
+      3.75 km urban ropeway with five stations. Stations and 29 of 30 towers were built by
+      December 2025 and trials were under way; in June 2026 the Cantt to Rath Yatra section
+      was being tested while Godowlia was still under construction. No confirmed opening date.
+    status_as_of: "2026-06-30"
+    summary: Public-transport ropeway from Varanasi Cantt station to Godowlia Chowk.
+    agency: NHLML
+    cost_crore: 807
+    geometry:
+      type: line
+      coords:
+        - [82.9865, 25.3270]
+        - [82.9915, 25.3207]
+        - [82.9907, 25.3122]
+        - [83.0050, 25.3102]
+        - [83.0088, 25.3097]
+    precision: indicative
+    precision_note: >-
+      Station positions are placed from named landmarks and are approximate, within about
+      300 m. They are not surveyed.
+    source_title: Wikipedia, Kashi ropeway
+    source_url: https://en.wikipedia.org/wiki/Kashi_ropeway
+  - id: airport-expansion
+    name: Lal Bahadur Shastri International Airport expansion
+    category: airport
+    status: under_construction
+    status_note: >-
+      Foundation stone laid on 20 October 2024 for a new terminal and a runway extension
+      from 2,750 m to 4,075 m, with an underpass for NH-31. Combined cost about Rs 2,870
+      crore. No completion date confirmed in the source reviewed.
+    status_as_of: "2024-10-20"
+    summary: New terminal and longer runway at Babatpur.
+    agency: AAI
+    cost_crore: 2870
+    geometry: {type: point, lon: 82.861492, lat: 25.450639}
+    precision: mapped
+    precision_note: Existing airport location from OpenStreetMap. The expansion footprint is not mapped.
+    source_title: Wikipedia, Lal Bahadur Shastri Airport
+    source_url: https://en.wikipedia.org/wiki/Lal_Bahadur_Shastri_Airport
+  - id: cricket-stadium
+    name: Varanasi International Cricket Stadium, Ganjari
+    category: civic
+    status: under_construction
+    status_note: >-
+      Foundation stone laid on 23 September 2023; 30,000 seats. Originally expected by May
+      2026, now delayed and expected before IPL 2027.
+    status_as_of: "2026-10-26"
+    summary: International cricket stadium in the Rajatalab area beside Ring Road Phase 2.
+    agency: UPCA / BCCI
+    cost_crore: 451
+    geometry: {type: point, lon: 82.8549, lat: 25.2958}
+    precision: published_coordinates
+    precision_note: Coordinates as published on the stadium's Wikipedia page.
+    source_title: Wikipedia, Varanasi Cricket Stadium
+    source_url: https://en.wikipedia.org/wiki/Varanasi_Cricket_Stadium
+  - id: vda-kashi-sports-city
+    name: Kashi Sports City Township, Ganjari (VDA)
+    category: township
+    status: proposed
+    status_note: >-
+      About 173.6 acres across Ganjari, Harpur and Jameen Shivsagar villages. Listed by VDA
+      as a conceptual master plan; start and end dates "to be announced".
+    status_as_of: "2026-11-12"
+    summary: Planned mixed-use township next to the cricket stadium.
+    agency: Varanasi Development Authority
+    geometry: {type: point, lon: 82.8549, lat: 25.2958}
+    precision: indicative
+    precision_note: >-
+      VDA does not publish coordinates for this scheme. It is placed at the adjacent cricket
+      stadium; the actual boundary is not mapped.
+    source_title: VDA, Kashi Sports City Township, Ganjari
+    source_url: https://vdavns.com/project/ongoing/kashi-sports-city-township-ganjari
+  - id: vda-anand-kashi
+    name: Anand Kashi Township, Kallipur (VDA)
+    category: township
+    status: proposed
+    status_note: >-
+      180 acres (gross) across Kallipur, Gaur Madhukar and Shahpur on the Prayagraj to
+      Varanasi road. Listed by VDA as proposed; dates "to be announced".
+    status_as_of: "2026-11-12"
+    summary: Planned greenfield mixed-use township west of the city.
+    agency: Varanasi Development Authority
+    geometry: {type: point, lon: 82.793854, lat: 25.28238}
+    precision: published_coordinates
+    precision_note: Single coordinate published on the VDA project page; the boundary is not mapped.
+    source_title: VDA, Anand Kashi Township, Kallipur
+    source_url: https://www.vdavns.com/project/ongoing/anand-kashi-township-kallipur
+  - id: vda-rudra-kashi
+    name: Rudra Kashi Township, Madhani (VDA)
+    category: township
+    status: proposed
+    status_note: >-
+      About 163.9 acres (gross) on the Ring Road at Madhani. VDA describes it as
+      pre-implementation, at conceptual master plan stage; dates "to be announced".
+    status_as_of: "2026-11-12"
+    summary: Planned greenfield mixed-use township on the Ring Road, north-east of the city.
+    agency: Varanasi Development Authority
+    geometry: {type: point, lon: 83.09281, lat: 25.358159}
+    precision: published_coordinates
+    precision_note: Single coordinate published on the VDA project page; the boundary is not mapped.
+    source_title: VDA, Rudra Kashi Township, Madhani
+    source_url: https://www.vdavns.com/project/ongoing/rudra-kashi-township-madhani
+  - id: vda-transport-nagar
+    name: Transport Nagar, Phase 1 (VDA)
+    category: logistics
+    status: under_construction
+    status_note: >-
+      About 48.08 hectares across Karandandi, Milkichak, Sarai Mohan and Bairavan villages.
+      VDA lists an estimated start of April 2024 and end of November 2028.
+    status_as_of: "2026-11-12"
+    summary: Truck terminal, warehousing and commercial scheme.
+    agency: Varanasi Development Authority
+    geometry: {type: none}
+    precision: none
+    precision_note: >-
+      VDA does not publish coordinates and the village names could not be matched
+      confidently to the map, so no distance is given.
+    source_title: VDA, Transport Nagar Project
+    source_url: https://vdavns.com/project/ongoing/transport-nagar-project
