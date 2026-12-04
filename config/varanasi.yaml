@@ -1,0 +1,18 @@
+city: Varanasi
+country: India
+storage_crs: EPSG:4326
+metric_crs: EPSG:32644
+pilot_bbox:
+  west: 82.85
+  south: 25.20
+  east: 83.10
+  north: 25.42
+data_buffer_m: 5000
+boundary_status: provisional_bbox_pending_reviewed_municipal_boundary
+# Generous envelope around Varanasi district, used to reject promoter-entered coordinates
+# that are clearly elsewhere. Not an administrative boundary.
+district_bbox:
+  west: 82.65
+  south: 25.08
+  east: 83.30
+  north: 25.60

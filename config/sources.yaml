@@ -1,0 +1,130 @@
+sources:
+  overture_buildings:
+    title: Overture Maps Buildings
+    release: 2026-08-19.0
+    access: s3_duckdb
+    uri: s3://overturemaps-us-west-2/release/2026-08-19.0/theme=buildings/type=building/*.parquet
+    license: mixed_cc_by_odbl_check_feature_sources
+    attribution: Overture Maps Foundation and applicable upstream providers
+    resolution_m: null
+    required: true
+    expected_artifacts: [overture_buildings.parquet]
+  osm_transportation_hydrology:
+    title: OpenStreetMap Central Zone extract
+    release: "2026-09-23"
+    access: geofabrik_pbf
+    uri: https://download.geofabrik.de/asia/india/central-zone-260923.osm.pbf
+    license: ODbL-1.0
+    attribution: OpenStreetMap contributors
+    resolution_m: null
+    required: true
+    expected_artifacts: [osm_central_zone.osm.pbf]
+  esa_worldcover:
+    title: ESA WorldCover 2021
+    release: v200
+    access: earth_engine_export
+    uri: ESA/WorldCover/v200
+    license: CC-BY-4.0
+    attribution: ESA WorldCover project 2021
+    resolution_m: 10
+    required: true
+    expected_artifacts: [esa_worldcover_2021_v200.tif]
+  bhuvan_lulc_aoi:
+    title: Bhuvan LULC AOI-Wise Statistics
+    release: api_response_date
+    access: token_rest_api
+    uri: https://bhuvan-app1.nrsc.gov.in/api/
+    license: verify_bhuvan_terms_before_use
+    attribution: NRSC/ISRO Bhuvan
+    resolution_m: null
+    required: false
+    expected_artifacts: [bhuvan_lulc_aoi_profile.json]
+  jrc_global_surface_water:
+    title: JRC Global Surface Water
+    release: v1.4
+    access: earth_engine_export
+    uri: JRC/GSW1_4/GlobalSurfaceWater
+    license: Copernicus_free_full_open
+    attribution: EC JRC/Google
+    resolution_m: 30
+    required: true
+    expected_artifacts: [jrc_surface_water_v1_4.tif]
+  copernicus_dem:
+    title: Copernicus DEM GLO-30
+    release: "2024_1"
+    access: earth_engine_export
+    uri: COPERNICUS/DEM/GLO30_2024_1
+    license: Copernicus_DEM_license
+    attribution: Copernicus WorldDEM-30 required notice
+    resolution_m: 30
+    required: true
+    expected_artifacts: [copernicus_dem_glo30.tif, copernicus_dem_slope.tif]
+  jrc_river_flood_hazard:
+    title: JRC Global River Flood Hazard Maps
+    release: 2.1.2
+    access: direct_tiff_download
+    uri: https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/
+    license: free_open_copernicus_product
+    attribution: European Commission Joint Research Centre
+    resolution_m: 90
+    required: true
+    expected_artifacts:
+      - jrc_flood_rp10.tif
+      - jrc_flood_rp20.tif
+      - jrc_flood_rp50.tif
+      - jrc_flood_rp75.tif
+      - jrc_flood_rp100.tif
+      - jrc_flood_rp200.tif
+      - jrc_flood_rp500.tif
+      - jrc_flood_permanent_water.tif
+      - jrc_flood_spurious_depths.tif
+  sentinel1_flood_history:
+    title: Sentinel-1 observed monsoon water, 2016-2025
+    release: derived_2016_2025_v1
+    access: earth_engine_export
+    uri: COPERNICUS/S1_GRD
+    license: Copernicus_free_full_open
+    attribution: Contains modified Copernicus Sentinel data, processed in Google Earth Engine
+    resolution_m: 20
+    required: false
+    expected_artifacts: [sentinel1_flood_frequency.tif]
+  dynamic_world_built_up:
+    title: Dynamic World first built-up year, 2016-2025
+    release: derived_2016_2025_v1
+    access: earth_engine_export
+    uri: GOOGLE/DYNAMICWORLD/V1
+    license: CC-BY-4.0
+    attribution: Google and World Resources Institute, Dynamic World V1
+    resolution_m: 20
+    required: false
+    expected_artifacts: [dynamic_world_built_first_year.tif]
+  up_rera_projects:
+    title: UP-RERA registered real-estate projects
+    release: portal_snapshot
+    access: public_portal_pages
+    uri: https://www.up-rera.in/projects
+    license: uprera_download_permitted_reuse_needs_approval
+    attribution: Uttar Pradesh Real Estate Regulatory Authority
+    resolution_m: null
+    required: false
+    expected_artifacts: [up_rera_varanasi.json]
+  igrs_rate_lists:
+    title: IGRS UP valuation lists (circle rates), scanned PDFs per sub-registrar office
+    release: rate_list_as_published
+    access: public_portal_captcha_manual_download
+    uri: https://igrsup.gov.in/igrsup/getUploadedRateList
+    license: government_publication_terms_unverified
+    attribution: Stamp and Registration Department, Uttar Pradesh
+    resolution_m: null
+    required: false
+    expected_artifacts: [RateList_349_01-08-2019.pdf]
+  igrs_circle_rates:
+    title: Circle rates by locality, read from the IGRS UP valuation lists
+    release: derived_from_rate_lists
+    access: derived
+    uri: https://igrsup.gov.in/igrsup/getUploadedRateList
+    license: government_publication_terms_unverified
+    attribution: Stamp and Registration Department, Uttar Pradesh
+    resolution_m: null
+    required: false
+    expected_artifacts: [circle_rates_varanasi.json]

@@ -1,0 +1,33 @@
+services:
+  postgis:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_DB: mpi
+      POSTGRES_USER: mpi
+      POSTGRES_PASSWORD: mpi
+      POSTGIS_GDAL_ENABLED_DRIVERS: ENABLE_ALL
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgis-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mpi -d mpi"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://mpi:mpi@postgis:5432/mpi
+      MPI_CONFIG_DIR: /app/config
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      postgis:
+        condition: service_healthy
+
+volumes:
+  postgis-data:

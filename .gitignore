@@ -1,0 +1,21 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+data/raw/**
+data/processed/**
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+frontend/node_modules/
+frontend/dist/
+playwright-report/
+test-results/
+data/derived/
+*.tsbuildinfo
+.claude/settings.local.json
+Claude outputs/
+.coverage
+htmlcov/
