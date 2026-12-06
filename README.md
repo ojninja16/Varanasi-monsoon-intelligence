@@ -1,14 +1,91 @@
 # Monsoon Property Intelligence
 
-Local-first, evidence-backed river flood exposure reports for a Varanasi pilot.
+**Should I pay for this plot?** A screening tool that answers that question for land buyers
+in Varanasi. It joins flood models, satellite history, building footprints, the state
+real-estate regulator's registry and the government's own valuation lists. The result is a
+verdict (**stop**, **check** or **clear**), the real cash needed to register, and what to
+verify before paying.
 
-## Current status
+<p>
+  <img src="docs/images/plot-report.jpg" alt="Plot report for a pin near the Varuna river" width="100%">
+</p>
 
-M0 foundation is under implementation. Source datasets are configured but have not yet been
-acquired or validated. The configured city boundary is a provisional extraction bounding box,
-not an authoritative municipal boundary.
+## Why this exists
 
-## Site screening (new)
+Buying land is the biggest financial decision most families in Varanasi make, and most make
+it blind. The facts that matter are public but unusable. Flood depth is in a 90 m global
+raster. A builder's standing is in the UP-RERA portal. The official minimum value, which sets
+stamp duty, is in scanned Hindi PDFs behind a captcha. A buyer sees a broker and a price.
+
+A map alone did not help: the first version plotted all of it, and nobody could act on it.
+The tool became useful once it was built around the decision itself.
+
+## What it does
+
+<table>
+<tr>
+<td width="44%" valign="top">
+<img src="docs/images/check-a-deal.png" alt="Check a deal result: verdict, costs, issues and checklist">
+</td>
+<td valign="top">
+
+**Check a deal.** Pick a plot, enter the locality named in the deed, the area and the asking
+price ("20 lakh", "1.2 crore").
+
+In the example, a 1,500 sq ft plot in Pandeypur offered at ₹20 lakh gets:
+
+- **Do not pay yet.** 65% of the plot is under water in the modelled 1-in-10-year flood.
+- **Price 22% below the official minimum.** Stamp duty is charged on ₹25.78 lakh whatever
+  the deed says. The tool explains why such a low price is a warning sign.
+- **₹22.06 lakh cash to register**, including 7% duty and the 1% fee.
+- **What is in its favour**: road access, an established neighbourhood, nearby projects.
+- **A checklist** with where to do each step: khatauni, encumbrance search, VDA layout
+  approval, a level survey (flagged *for this plot*), mutation.
+
+**Plot report.** Flooded share and depth for seven modelled river floods; open water seen on
+the land since 1984; monsoon radar history; land cover and built-up growth; access; nearby
+infrastructure and registered projects. Every line names its dataset, resolution and
+confidence, and the report lists what it could not determine.
+
+**Area map and batch screening.** 10 ha hexagons across the city classed by flood exposure
+and development; a CSV of coordinates in, a ranked list out.
+
+</td>
+</tr>
+</table>
+
+<img src="docs/images/area-map.jpg" alt="Area screening map of Varanasi in 10 ha hexagons" width="100%">
+
+## The hard parts
+
+- **Valuation data with no coordinates.** Circle rates are listed by locality name and V-code,
+  per sub-registrar office, in scanned PDFs. The same name appears in several offices with
+  different codes and rates, and later orders amend them. Gemini reads each page once
+  (cached). Conflicting readings are kept as issues, not averaged. Localities are never given
+  a guessed map position: the buyer picks the one named in the deed.
+- **Honest uncertainty.** Every source is dated. Rules that may have changed (such as the
+  ceiling on the women's stamp-duty concession) are marked to confirm. Missing layers show as
+  "pending" instead of as a pass. Report sentences come from fixed rules, not a language model.
+- **Many sources, one plot.** JRC flood rasters (seven return periods), Copernicus DEM and
+  Sentinel-1 radar through Earth Engine, JRC surface water since 1984, Overture buildings,
+  OpenStreetMap, the UP-RERA registry and IGRS valuation lists, all clipped and joined around
+  a pin, a drawn boundary or a batch of points.
+- **Data rights.** RERA personal data (phones, e-mails, addresses) is never stored. UP-RERA
+  and IGRS terms allow personal use only, so the data is not in this repository and the app is
+  not public.
+
+## Stack
+
+Python 3.12 (FastAPI, Shapely, Rasterio, DuckDB, Typer, Pydantic) with strict mypy, ruff and
+114 tests. React, TypeScript, Vite and Leaflet. Optional PostGIS. The data pipeline is a set of
+`mpi data …` commands that download, clip and write files with manifests.
+
+## Status
+
+Personal project; Varanasi pilot. Circle rates cover Sadar I–IV. The data (about 850 MB) is
+not in git, so the app needs the download steps below to run. Not legal or valuation advice.
+
+## Site screening
 
 The app now screens a drawn plot, not just a point. Draw a boundary or drop a pin and the
 report gives: the share of the plot flooded and the deepest point for each of the seven
@@ -30,20 +107,17 @@ cd frontend; npm install; npm run dev
 The derived layers are built on the first request (a few seconds) and cached in
 `data/derived/`. `uv run mpi site build` rebuilds them explicitly.
 
-### Layers that still need an export from your machine
+### Earth Engine exports
 
-These need your Earth Engine login, so they could not be produced or verified elsewhere.
-The app shows each as "pending" until its file exists.
+These need an Earth Engine login. The app shows each layer as "pending" until its file exists.
 
 ```powershell
 uv sync --extra data --extra dev
 
-# 1. Fix the elevation data. The stored DEM is a featureless plane (an export bug, now
-#    fixed in the exporter), so terrain facts are switched off until it is re-exported.
+# 1. Elevation and slope.
 uv run mpi data ee-export --only copernicus_dem_glo30.tif --only copernicus_dem_slope.tif
 
-# 2. Radar flood history and built-up growth, 2016-2025. Written but not yet run against
-#    live Earth Engine; expect to adjust thresholds after looking at the first result.
+# 2. Radar flood history and built-up growth, 2016-2025.
 uv run mpi data ee-export --history
 
 # 3. Re-extract roads, localities and amenities after an OSM update.
